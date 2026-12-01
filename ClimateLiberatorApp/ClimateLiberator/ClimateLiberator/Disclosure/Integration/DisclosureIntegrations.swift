@@ -1,7 +1,8 @@
 import Foundation
 
-// Thin adapters to other modules. Only this folder knows about GHG Accounting and the
-// wildfire evidence pipeline; the rest of the Disclosure module stays independent.
+// Thin adapters to other modules. Only this folder knows about GHG Accounting, the
+// wildfire evidence pipeline and site hazard screening; the rest of the Disclosure
+// module stays independent.
 
 // MARK: - GHG Accounting
 
@@ -81,6 +82,39 @@ enum WildfireEvidenceBridge {
                                            exposureCrore: crore(effects?.exposureValue),
                                            grossLossCrore: crore(effects?.estimatedGroundUpLoss),
                                            insuredLossCrore: crore(effects?.estimatedInsuredLoss))
+    }
+}
+
+// MARK: - Site hazard screening
+
+/// Screening of a client's sites for one hazard under one scenario, ready to start a
+/// physical-risk assessment. Built by Platform/Integration from the Hazard Screening
+/// module, so Disclosure does not depend on it.
+nonisolated struct ScreeningEvidenceCandidate: Identifiable, Hashable, Sendable {
+    let hazard: PhysicalHazard
+    /// e.g. "RCP 8.5"
+    let scenario: String
+    /// e.g. "2050"
+    let horizon: String
+    let generatedAt: Date
+    let providerName: String
+    let sitesAssessed: Int
+    let highSites: [String]
+    let mediumSites: [String]
+    /// Data sources and caveats of the indicators behind the bands.
+    let sources: [String]
+
+    var id: String { "\(hazard.rawValue)|\(scenario)|\(horizon)" }
+    var title: String { "\(hazard.title) screening · \(scenario) · \(horizon)" }
+
+    /// Notes for the assessment: which sites screened high or medium, and what that means.
+    var notes: String {
+        var parts = ["\(providerName) screening of \(sitesAssessed) site\(sitesAssessed == 1 ? "" : "s")."]
+        if !highSites.isEmpty { parts.append("High: \(highSites.joined(separator: ", ")).") }
+        if !mediumSites.isEmpty { parts.append("Medium: \(mediumSites.joined(separator: ", ")).") }
+        if highSites.isEmpty && mediumSites.isEmpty { parts.append("No site screened medium or high.") }
+        parts.append("Bands are screening indicators, not loss estimates. Enter asset values to fill IFRS S2 29(c).")
+        return parts.joined(separator: " ")
     }
 }
 
