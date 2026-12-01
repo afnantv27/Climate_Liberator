@@ -104,6 +104,8 @@ struct DisclosureWorkspaceView: View {
     let theme: ThemeStyle
     /// Switches the app to the GHG Accounting workspace.
     let openGHGAccounting: () -> Void
+    /// Site hazard screenings for an engagement's client (supplied by Platform/Integration).
+    var screeningCandidates: (DisclosureEngagement) -> [ScreeningEvidenceCandidate] = { _ in [] }
 
     @StateObject private var router = DisclosureRouter()
     @State private var showingNewEngagement = false
@@ -386,7 +388,7 @@ struct DisclosureWorkspaceView: View {
                 NarrativesView(store: store, engagement: engagement, accent: accent)
             case .risks:
                 RisksView(store: store, engagement: engagement, candidates: WildfireEvidenceBridge.candidates(from: evidenceStore),
-                          accent: accent)
+                          screeningCandidates: screeningCandidates(engagement), accent: accent)
             case .policies:
                 PoliciesView(store: store, engagement: engagement, accent: accent)
             case .evidence:
