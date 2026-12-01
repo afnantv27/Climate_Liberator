@@ -1,0 +1,2 @@
+# Pinned so screening results are reproducible. Update deliberately (see README).
+physrisk-lib==1.11.1
