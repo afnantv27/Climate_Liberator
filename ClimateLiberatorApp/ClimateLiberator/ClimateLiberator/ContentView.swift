@@ -15,6 +15,7 @@ struct ContentView: View {
     @AppStorage("climateliberator.inputFolder") var inputFolder = AppDataLocations.starterStudyDirectory.path
     @AppStorage("climateliberator.outputFolder") var outputFolder = AppDataLocations.current.runsDirectory.path
     @AppStorage("climateliberator.theme") var theme: ThemeStyle = .night
+    @AppStorage("climateliberator.climateRiskMode") var climateRiskMode: ClimateRiskMode = .screening
     // Default to the legacy subprocess engine: it is the verified ground truth.
     // The embedded engine builds but is not yet at output parity with the CLI
     // (see docs/embedded-engine-parity.md), so it is opt-in until those bugs land.
@@ -67,6 +68,7 @@ struct ContentView: View {
     @ObservedObject var emissionFactorStore: EmissionFactorLibraryStore
     @ObservedObject var clientRegistry: ClientRegistryStore
     @ObservedObject var reductionStore: ReductionStore
+    @ObservedObject var hazardScreeningStore: HazardScreeningStore
     /// Owned by the app so unsaved client engagements survive a closed window.
     @ObservedObject var disclosureStore: DisclosureStore
     @State var reviewRefreshWorkItem: DispatchWorkItem?
@@ -90,6 +92,7 @@ struct ContentView: View {
          disclosureStore: DisclosureStore,
          clientRegistry: ClientRegistryStore,
          reductionStore: ReductionStore,
+         hazardScreeningStore: HazardScreeningStore,
          simulationEngineService: SimulationEngineServicing = HybridSimulationEngineAdapter(),
          artifactService: SimulationArtifactServicing = SimulationArtifactService(),
          runConfigService: SimulationRunConfigServicing = SimulationRunConfigService(),
@@ -103,6 +106,7 @@ struct ContentView: View {
         _disclosureStore = ObservedObject(wrappedValue: disclosureStore)
         _clientRegistry = ObservedObject(wrappedValue: clientRegistry)
         _reductionStore = ObservedObject(wrappedValue: reductionStore)
+        _hazardScreeningStore = ObservedObject(wrappedValue: hazardScreeningStore)
         _outputStore = StateObject(wrappedValue: SimulationOutputStore(treeService: outputTreeService))
         self.simulationEngineService = simulationEngineService
         self.artifactService = artifactService
@@ -185,10 +189,14 @@ struct ContentView: View {
                                         ghgStore: ghgInventoryStore,
                                         evidenceStore: reviewStore,
                                         theme: theme,
-                                        openGHGAccounting: { activeWorkspace = .ghgAccounting })
+                                        openGHGAccounting: { activeWorkspace = .ghgAccounting },
+                                        screeningCandidates: { engagement in
+                                            HazardScreeningDisclosureSource.candidates(for: engagement, registry: clientRegistry,
+                                                                                       screening: hazardScreeningStore)
+                                        })
             ),
-            climateRiskView: AnyView(climateRiskWorkspaceView),
-            climateRiskOverlayControls: AnyView(mapModeControls),
+            climateRiskView: AnyView(climateRiskModeView),
+            climateRiskOverlayControls: climateRiskMode == .wildfire ? AnyView(mapModeControls) : AnyView(EmptyView()),
             quitApplication: quitApplication
         )
     }
