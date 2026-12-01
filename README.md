@@ -84,8 +84,10 @@ Engine preparation remain optional, separately configured workflows.
 
 ## Product and Engine Boundaries
 
-The app retains Dashboard, Portfolio Intelligence, Climate Simulation, Forecast
-Intelligence, Executive Overview, GHG Accounting and Disclosure. Disclosure
+The app has Home, Clients (with flood and heat screening of sites), Measure (GHG
+Accounting), Reduce, Report (Disclosure), Climate Risk (wildfire simulation) and
+Forecast Intelligence. Site screening uses OS-Climate physrisk through
+`tools/hazard_screening` (see `docs/hazard-screening.md`). Disclosure
 prepares BRSR, BRSR Core and IFRS S2 drafts for client companies (see
 `docs/disclosure-platform.md`); it is not a claim of regulatory compliance or
 assurance.
@@ -132,6 +134,7 @@ with a minimal environment.
 ClimateLiberatorApp/    SwiftUI app, tests, starter resources, native build scripts
 Cell2Fire/              Cell2Fire-derived wildfire source and bridging API
 scripts/               Starter generation and macOS packaging verification
+tools/hazard_screening/ Python flood and heat screening tool (physrisk)
 data/                  Additional prepared engine fixtures
 test/                  Inherited engine tests
 docs/                  Architecture, QA, science notes and deferred plans
