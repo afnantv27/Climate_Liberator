@@ -7,6 +7,7 @@ struct HomeNavigation {
     let openClient: (UUID) -> Void
     let openReductionPlan: (UUID) -> Void
     let openForecastIntelligence: () -> Void
+    let openClimateRisk: (ClimateRiskMode) -> Void
 }
 
 /// Start page: what needs attention across all clients, and the way into each module.
