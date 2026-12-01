@@ -1,0 +1,102 @@
+{
+  "configVersion": 1,
+  "notes": "Bands are illustrative screening defaults, not standards. Set thresholds that suit the client and say so in any disclosure.",
+  "indicators": [
+    {
+      "id": "flood.riverine.depth_rp100",
+      "hazard": "flood",
+      "name": "Riverine flood depth, 1-in-100-year",
+      "unit": "m",
+      "hazardType": "RiverineInundation",
+      "indicatorID": "flood_depth",
+      "indexValue": 100,
+      "indexName": "return period (years)",
+      "runs": [
+        {"scenario": "historical", "year": 1980,
+         "paths": ["inundation/wri/v2/inunriver_{scenario}_000000000WATCH_{year}"]},
+        {"scenario": "rcp4p5", "year": 2050, "aggregate": "median",
+         "paths": ["inundation/wri/v2/inunriver_{scenario}_00000NorESM1-M_{year}",
+                   "inundation/wri/v2/inunriver_{scenario}_0000GFDL-ESM2M_{year}",
+                   "inundation/wri/v2/inunriver_{scenario}_0000HadGEM2-ES_{year}",
+                   "inundation/wri/v2/inunriver_{scenario}_00IPSL-CM5A-LR_{year}",
+                   "inundation/wri/v2/inunriver_{scenario}_MIROC-ESM-CHEM_{year}"]},
+        {"scenario": "rcp8p5", "year": 2050, "aggregate": "median",
+         "paths": ["inundation/wri/v2/inunriver_{scenario}_00000NorESM1-M_{year}",
+                   "inundation/wri/v2/inunriver_{scenario}_0000GFDL-ESM2M_{year}",
+                   "inundation/wri/v2/inunriver_{scenario}_0000HadGEM2-ES_{year}",
+                   "inundation/wri/v2/inunriver_{scenario}_00IPSL-CM5A-LR_{year}",
+                   "inundation/wri/v2/inunriver_{scenario}_MIROC-ESM-CHEM_{year}"]}
+      ],
+      "bands": {"medium": 0.1, "high": 0.5},
+      "source": "WRI Aqueduct Floods v2 (2020), via OS-Climate physrisk",
+      "licence": "CC BY 4.0 (WRI Open Data Commitment)",
+      "caveat": "Unprotected model: flood defences are not represented, so depth may be overstated. About 1 km resolution; not property-specific."
+    },
+    {
+      "id": "flood.coastal.depth_rp100",
+      "hazard": "flood",
+      "name": "Coastal flood depth, 1-in-100-year",
+      "unit": "m",
+      "hazardType": "CoastalInundation",
+      "indicatorID": "flood_depth",
+      "indexValue": 100,
+      "indexName": "return period (years)",
+      "runs": [
+        {"scenario": "historical", "year": 1980,
+         "paths": ["inundation/wri/v2/inuncoast_historical_nosub_hist_0"]},
+        {"scenario": "rcp4p5", "year": 2050,
+         "paths": ["inundation/wri/v2/inuncoast_{scenario}_nosub_{year}_0_perc_50"]},
+        {"scenario": "rcp8p5", "year": 2050,
+         "paths": ["inundation/wri/v2/inuncoast_{scenario}_nosub_{year}_0_perc_50"]}
+      ],
+      "bands": {"medium": 0.1, "high": 0.5},
+      "source": "WRI Aqueduct Floods v2 (2020), via OS-Climate physrisk",
+      "licence": "CC BY 4.0 (WRI Open Data Commitment)",
+      "caveat": "Unprotected, no subsidence, median sea-level rise. About 1 km resolution."
+    },
+    {
+      "id": "heat.days_tasmax_above_35c",
+      "hazard": "heat",
+      "name": "Days per year with maximum temperature above 35 °C",
+      "unit": "days/year",
+      "hazardType": "ChronicHeat",
+      "indicatorID": "days_tasmax_above",
+      "indexValue": 35,
+      "indexName": "threshold (°C)",
+      "runs": [
+        {"scenario": "historical", "year": 2005,
+         "paths": ["chronic_heat/osc/v3/days_tasmax_above_multi_model_0_{scenario}_{year}"]},
+        {"scenario": "ssp245", "year": 2050,
+         "paths": ["chronic_heat/osc/v3/days_tasmax_above_multi_model_0_{scenario}_{year}"]},
+        {"scenario": "ssp585", "year": 2050,
+         "paths": ["chronic_heat/osc/v3/days_tasmax_above_multi_model_0_{scenario}_{year}"]}
+      ],
+      "bands": {"medium": 30, "high": 90},
+      "source": "OS-Climate indicators from NASA NEX-GDDP-CMIP6 (multi-model mean), via physrisk",
+      "licence": "Creative Commons (see physrisk inventory)",
+      "caveat": "0.25° grid (about 25 km); 20-year averages. Historical = 1995-2014; 2050 = 2040-2059."
+    },
+    {
+      "id": "heat.days_wbgt_max_above_30c",
+      "hazard": "heat",
+      "name": "Days per year with maximum WBGT above 30 °C (worker heat stress)",
+      "unit": "days/year",
+      "hazardType": "ChronicHeat",
+      "indicatorID": "days_wbgt_max_above",
+      "indexValue": 30,
+      "indexName": "threshold (°C)",
+      "runs": [
+        {"scenario": "historical", "year": 2005,
+         "paths": ["chronic_heat/osc/v3/days_wbgt_max_above_multi_model_0_{scenario}_{year}"]},
+        {"scenario": "ssp245", "year": 2050,
+         "paths": ["chronic_heat/osc/v3/days_wbgt_max_above_multi_model_0_{scenario}_{year}"]},
+        {"scenario": "ssp585", "year": 2050,
+         "paths": ["chronic_heat/osc/v3/days_wbgt_max_above_multi_model_0_{scenario}_{year}"]}
+      ],
+      "bands": {"medium": 30, "high": 90},
+      "source": "OS-Climate indicators from NASA NEX-GDDP-CMIP6 (multi-model mean), via physrisk",
+      "licence": "Creative Commons (see physrisk inventory)",
+      "caveat": "In-shade WBGT estimated from temperature and humidity; 0.25° grid. Indoor conditions depend on ventilation and cooling."
+    }
+  ]
+}
