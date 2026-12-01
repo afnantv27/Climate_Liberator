@@ -71,6 +71,24 @@ final class ClimateLiberatorUITests: XCTestCase {
     }
 
     @MainActor
+    func testSiteScreeningOpensFromHome() throws {
+        let app = configuredApp()
+        app.launch()
+
+        let screeningButton = app.buttons["Open Site Screening"].firstMatch
+        XCTAssertTrue(screeningButton.waitForExistence(timeout: 5))
+        for _ in 0..<4 where !screeningButton.isHittable {
+            app.scrollViews["home.scroll"].firstMatch.scroll(byDeltaX: 0, deltaY: -250)
+        }
+        screeningButton.click()
+
+        XCTAssertTrue(waitForAnyElement(in: app, identifiers: [
+            "Site Hazard Screening",
+            "Screening Results"
+        ], timeout: 5))
+    }
+
+    @MainActor
     func testDisclosureOpensFromHome() throws {
         let app = configuredApp()
         app.launch()
