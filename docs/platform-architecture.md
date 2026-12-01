@@ -10,7 +10,7 @@ framework. Toolbar order follows that work:
 | Measure | `GHGAccounting/` | GHG inventories and emission-factor calculator |
 | Reduce | `Reduce/` | Targets, measures, carbon credits; links to city action plans |
 | Report | `Disclosure/` | BRSR, BRSR Core, IFRS S2 (see `disclosure-platform.md`) |
-| Climate Risk | `Climate*` / simulation files | Wildfire simulation today; more hazards planned |
+| Climate Risk | `HazardScreening/`; `Climate*` / simulation files | Site Screening: flood and heat with OS-Climate physrisk (see `hazard-screening.md`). Wildfire Simulation: Cell2Fire, unchanged |
 
 Removed in Nov 2026: Dashboard launcher, Executive Overview and Portfolio
 Intelligence (replaced by Home and Clients). Their services (OED intake, India
@@ -25,7 +25,7 @@ risk store) remain for later reuse.
 | Module `Engine/` | Pure, `nonisolated`, unit-tested logic | Core, Shared |
 | Module `Store/` | One `ObservableObject` per module | Engine, Core, Shared |
 | Module `Views/` | SwiftUI, one file per screen or card | everything in its module |
-| `Platform/Integration/` | Adapters between modules (e.g. KPI Data → `ClientYearFigures`, example cluster) | modules |
+| `Platform/Integration/` | Adapters between modules (e.g. KPI Data → `ClientYearFigures`, sites → hazard screening → IFRS S2, example cluster) | modules |
 | `Platform/Navigation/` | `AppWorkspace`, workspace construction and cross-workspace navigation | all |
 
 Rules:
