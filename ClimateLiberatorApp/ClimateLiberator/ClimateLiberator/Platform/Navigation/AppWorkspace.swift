@@ -42,7 +42,7 @@ enum AppWorkspace: String, CaseIterable, Identifiable {
         case .ghgAccounting: return "GHG inventories with emission factors from connected databases."
         case .reduce: return "Targets, reduction measures, carbon credits and action plans."
         case .disclosure: return "BRSR, BRSR Core and IFRS S2 reporting: data, review, sign-off and reports."
-        case .climateRisk: return "Hazard simulation for sites: wildfire today, more hazards planned."
+        case .climateRisk: return "Flood and heat screening for client sites, and wildfire simulation."
         }
     }
 }
