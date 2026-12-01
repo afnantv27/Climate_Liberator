@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// One client: profile, sites, linked reporting and latest figures.
+/// One client: profile, sites, hazard screening, linked reporting and latest figures.
 struct ClientDetailView: View {
     @ObservedObject var store: ClientRegistryStore
     @ObservedObject var disclosureStore: DisclosureStore
+    @ObservedObject var screeningStore: HazardScreeningStore
     let client: Client
     let accent: Color
     let openEngagement: (UUID) -> Void
@@ -14,6 +15,7 @@ struct ClientDetailView: View {
             VStack(alignment: .leading, spacing: 14) {
                 ClientProfileCard(store: store, client: client)
                 ClientSitesCard(store: store, client: client, accent: accent)
+                ClientHazardScreeningCard(store: screeningStore, client: client, accent: accent)
                 ClientReportingCard(store: store, disclosureStore: disclosureStore, client: client, accent: accent,
                                     openEngagement: openEngagement, openReduce: openReduce)
             }
