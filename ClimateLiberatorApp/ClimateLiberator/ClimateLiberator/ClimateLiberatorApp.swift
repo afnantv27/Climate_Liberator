@@ -3,7 +3,7 @@ import AppKit
 
 @main
 struct ClimateLiberatorApp: App {
-    /// Asks to save unsaved work (inventories, engagements, clients, plans) before quitting.
+    /// Asks to save unsaved work (inventories, engagements, clients, plans, screenings) before quitting.
     @NSApplicationDelegateAdaptor(ClimateLiberatorAppDelegate.self) private var appDelegate
     @StateObject private var scenarioStore: ScenarioLibraryStore
     @StateObject private var reviewStore: TCFDReviewStore
@@ -13,6 +13,7 @@ struct ClimateLiberatorApp: App {
     @StateObject private var disclosureStore = DisclosureStore()
     @StateObject private var clientRegistry = ClientRegistryStore()
     @StateObject private var reductionStore = ReductionStore()
+    @StateObject private var hazardScreeningStore = HazardScreeningStore()
     @State private var bootstrapError: String?
 
     init() {
@@ -31,7 +32,7 @@ struct ClimateLiberatorApp: App {
                 ContentView(scenarioStore: scenarioStore, reviewStore: reviewStore, forecastStore: forecastStore,
                             ghgInventoryStore: ghgInventoryStore, emissionFactorStore: emissionFactorStore,
                             disclosureStore: disclosureStore, clientRegistry: clientRegistry,
-                            reductionStore: reductionStore)
+                            reductionStore: reductionStore, hazardScreeningStore: hazardScreeningStore)
             }
             .alert("Local data setup failed", isPresented: Binding(
                 get: { bootstrapError != nil }, set: { if !$0 { bootstrapError = nil } }
