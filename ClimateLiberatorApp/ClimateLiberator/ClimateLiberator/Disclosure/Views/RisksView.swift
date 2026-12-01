@@ -6,6 +6,8 @@ struct RisksView: View {
     @ObservedObject var store: DisclosureStore
     let engagement: DisclosureEngagement
     let candidates: [SimulationEvidenceCandidate]
+    /// Hazard screenings of the client's sites (from Clients › Hazard Screening).
+    var screeningCandidates: [ScreeningEvidenceCandidate] = []
     let accent: Color
 
     @State private var editingIssue: MaterialIssue?
@@ -177,8 +179,21 @@ struct RisksView: View {
     private var physicalCard: some View {
         let paragraphs = PhysicalRiskDrafting.paragraphs(for: engagement)
         return DSCard("Physical-Risk Assessments",
-                      subtitle: "Modelled exposure of the company's assets to climate hazards. Feeds IFRS S2 29(c) and the resilience narrative. Wildfire runs from the Simulation workspace can be used directly.") {
+                      subtitle: "Modelled exposure of the company's assets to climate hazards. Feeds IFRS S2 29(c) and the resilience narrative. Site hazard screenings and wildfire runs can be used directly.") {
             HStack(spacing: 8) {
+                if !screeningCandidates.isEmpty {
+                    Menu {
+                        ForEach(screeningCandidates) { candidate in
+                            Button("\(candidate.title) · \(candidate.highSites.count) high") {
+                                store.addPhysicalRisk(from: candidate, in: engagement.id)
+                            }
+                        }
+                    } label: {
+                        Label("From Screening", systemImage: "drop.triangle")
+                    }
+                    .fixedSize()
+                    .help("Adds a site hazard screening as evidence and starts an assessment from it")
+                }
                 if !candidates.isEmpty {
                     Menu {
                         ForEach(candidates) { candidate in
