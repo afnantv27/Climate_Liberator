@@ -5,6 +5,7 @@ import SwiftUI
 struct ClientsWorkspaceView: View {
     @ObservedObject var store: ClientRegistryStore
     @ObservedObject var disclosureStore: DisclosureStore
+    @ObservedObject var screeningStore: HazardScreeningStore
     let accent: Color
     /// Opens an engagement in the Report (Disclosure) workspace.
     let openEngagement: (UUID) -> Void
@@ -117,7 +118,8 @@ struct ClientsWorkspaceView: View {
                 ClientListView(store: store, accent: accent)
                     .frame(width: 300)
                 if let client = store.selectedClient {
-                    ClientDetailView(store: store, disclosureStore: disclosureStore, client: client, accent: accent,
+                    ClientDetailView(store: store, disclosureStore: disclosureStore, screeningStore: screeningStore,
+                                     client: client, accent: accent,
                                      openEngagement: openEngagement, openReduce: openReduce)
                         .id(client.id)
                 } else {
