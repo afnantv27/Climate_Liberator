@@ -42,17 +42,18 @@ struct HomeModulesColumn: View {
 
     private var climateRiskCard: some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(systemName: "flame").font(.title3).foregroundStyle(.orange).frame(width: 28)
+            Image(systemName: "drop.triangle").font(.title3).foregroundStyle(.orange).frame(width: 28)
             VStack(alignment: .leading, spacing: 6) {
                 Text("Climate Risk").font(.headline)
-                Text("Wildfire simulation today; more hazards for client sites are planned.")
+                Text("Flood and heat screening for client sites (OS-Climate physrisk), and wildfire simulation.")
                     .font(.caption).foregroundStyle(DSStyle.subtle).fixedSize(horizontal: false, vertical: true)
                 if let snapshot = forecastStore.latestExecutiveSnapshot {
                     Text("Latest promoted forecast: \(snapshot.locationLabel) · \(snapshot.horizon.capitalized)")
                         .font(.caption).foregroundStyle(DSStyle.faint)
                 }
                 HStack(spacing: 8) {
-                    Button("Open Climate Simulation") { navigation.open(.climateRisk) }
+                    Button("Open Site Screening") { navigation.openClimateRisk(.screening) }
+                    Button("Open Climate Simulation") { navigation.openClimateRisk(.wildfire) }
                     Button("Open Forecast Intelligence", action: navigation.openForecastIntelligence)
                 }
                 .controlSize(.small)
